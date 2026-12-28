@@ -81,7 +81,8 @@ class HebbianPlasticLinear(nn.Module):
 
         # alpha
         alpha = torch.nan_to_num(alpha, nan=0.0, posinf=0.0, neginf=0.0)
-        alpha_eff = alpha / (1.0 + alpha.abs())   # [-1,1]
+        attenuation = 1.0  # Default: 1.0. Try 0.25, 0.5, or 0.75 during inference.
+        alpha_eff = attenuation * (alpha / (1.0 + alpha.abs()))
 
         # hebb
         hebb_safe = torch.clamp(self.hebb, -100.0, 100.0) 
