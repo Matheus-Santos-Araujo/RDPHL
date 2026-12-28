@@ -44,3 +44,10 @@ python full_eval.py \
 
 cat eotp_results.json
 ```
+
+**Evaluation tip**: In subsequent experiments, we observed that attenuating the contribution of Hebbian traces during inference may reduce variability across evaluation runs. You can experiment with different attenuation factors by modifying the following lines:
+
+```python
+attenuation = 1.0  # Default: 1.0. Try 0.25, 0.5, or 0.75 during inference.
+alpha_eff = attenuation * (alpha / (1.0 + alpha.abs()))
+```
